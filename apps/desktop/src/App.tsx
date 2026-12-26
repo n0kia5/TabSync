@@ -10,6 +10,7 @@ import {
   Rows3,
   Sliders,
   Sun,
+  Upload,
   Volume2,
   ZoomIn,
   ZoomOut,
@@ -23,6 +24,7 @@ import {
   INITIAL_UDP_STATUS,
   isTauriRuntime,
   openTabFileDialog,
+  readTabFilePath,
   setBackendUdpPort,
   subscribeTauriTransport,
   VirtualDawSimulator,
@@ -88,6 +90,8 @@ export const App: React.FC = () => {
   const [showInspector, setShowInspector] = useState(true);
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [dragHoverFileName, setDragHoverFileName] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
 
   const [udpStatus, setUdpStatus] = useState<UdpStatus>(INITIAL_UDP_STATUS);
   const [displayPacket, setDisplayPacket] = useState<TransportPacket>(INITIAL_TRANSPORT);
@@ -251,6 +255,85 @@ export const App: React.FC = () => {
     [loadTabBytes],
   );
 
+  const handleDroppedFilePaths = useCallback(
+    async (paths: string[]) => {
+      if (!paths || paths.length === 0) return;
+
+      const supported = paths.find((p) => {
+        const ext = p.includes('.') ? p.split('.').pop()?.toLowerCase() ?? '' : '';
+        return ext in SUPPORTED_EXT_LABEL;
+      });
+
+      const targetPath = supported ?? paths[0];
+      const ext = targetPath.includes('.') ? targetPath.split('.').pop()?.toLowerCase() ?? '' : '';
+      if (!(ext in SUPPORTED_EXT_LABEL)) {
+        setErrorMessage(
+          `未対応のファイル形式です (.${ext || '?'})。Guitar Pro (.gp/.gp3/.gp4/.gp5/.gpx)・TuxGuitar (.tg)・MusicXML・alphaTex をドロップしてください。`,
+        );
+        return;
+      }
+
+      try {
+        const payload = await readTabFilePath(targetPath);
+        if (!payload) return;
+        const bytes = base64ToUint8Array(payload.dataBase64);
+        await loadTabBytes(payload.path, payload.fileName, payload.extension, bytes);
+      } catch (err) {
+        setErrorMessage(
+          `ドロップされたファイルを開けませんでした: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    },
+    [loadTabBytes],
+  );
+
+  // Subscribe to Tauri v2 native OS drag-and-drop events across the entire window.
+  useEffect(() => {
+    if (!isTauriRuntime()) return;
+    let active = true;
+    let unlisten: (() => void) | null = null;
+
+    import('@tauri-apps/api/webview')
+      .then(({ getCurrentWebview }) =>
+        getCurrentWebview().onDragDropEvent((event) => {
+          if (!active) return;
+          const payload = event.payload;
+          if (payload.type === 'enter') {
+            setIsDragOver(true);
+            const first = payload.paths?.[0];
+            if (first) {
+              const name = first.split(/[\\/]/).pop() ?? first;
+              setDragHoverFileName(name);
+            }
+          } else if (payload.type === 'over') {
+            setIsDragOver(true);
+          } else if (payload.type === 'leave') {
+            setIsDragOver(false);
+            setDragHoverFileName(null);
+          } else if (payload.type === 'drop') {
+            setIsDragOver(false);
+            setDragHoverFileName(null);
+            void handleDroppedFilePaths(payload.paths);
+          }
+        }),
+      )
+      .then((fn) => {
+        if (!active) {
+          fn();
+        } else {
+          unlisten = fn;
+        }
+      })
+      .catch(() => {
+        // Fallback to HTML5 drag-drop if native listener is unavailable.
+      });
+
+    return () => {
+      active = false;
+      unlisten?.();
+    };
+  }, [handleDroppedFilePaths]);
+
   const handleLoadDemo = useCallback(() => {
     loadCounterRef.current += 1;
     setErrorMessage(null);
@@ -405,7 +488,47 @@ export const App: React.FC = () => {
   }, [handleOpenFile, handlePlayPause, syncMode]);
 
   return (
-    <div className="studio-shell">
+    <div
+      className="studio-shell"
+      onDragOver={(e) => {
+        if (isTauriRuntime()) return;
+        e.preventDefault();
+        setIsDragOver(true);
+      }}
+      onDragLeave={(e) => {
+        if (isTauriRuntime()) return;
+        if (e.currentTarget === e.target) {
+          setIsDragOver(false);
+          setDragHoverFileName(null);
+        }
+      }}
+      onDrop={(e) => {
+        if (isTauriRuntime()) return;
+        e.preventDefault();
+        setIsDragOver(false);
+        setDragHoverFileName(null);
+        const file = e.dataTransfer.files?.[0];
+        if (file) {
+          void handleBrowserFileChange(file);
+        }
+      }}
+    >
+      {isDragOver && (
+        <div className="drop-overlay">
+          <Upload size={44} />
+          <div style={{ fontSize: 17, fontWeight: 700 }}>
+            TABファイルをドロップして読み込む
+          </div>
+          {dragHoverFileName && (
+            <div className="mono-label" style={{ fontSize: 13, color: '#e0f4ff' }}>
+              {dragHoverFileName}
+            </div>
+          )}
+          <div style={{ fontSize: 12, color: '#9aa5b8' }}>
+            対応形式: Guitar Pro (.gp / .gp3 / .gp4 / .gp5 / .gpx) ・ TuxGuitar (.tg) ・ MusicXML (.xml / .mxl) ・ alphaTex
+          </div>
+        </div>
+      )}
       {/* Hidden browser file picker fallback */}
       <input
         ref={fileInputRef}

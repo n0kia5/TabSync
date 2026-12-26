@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as alphaTab from '@coderline/alphatab';
-import { Upload } from 'lucide-react';
 import {
   interpolateTransportBeats,
   resolveDawBeatToScore,
@@ -98,7 +97,6 @@ export const TabViewport: React.FC<TabViewportProps> = ({
   const barHighlightRef = useRef<HTMLDivElement | null>(null);
   const playheadRef = useRef<HTMLDivElement | null>(null);
 
-  const [isDragging, setIsDragging] = useState(false);
   const [loopBoxes, setLoopBoxes] = useState<LoopBox[]>([]);
   const [boundsVersion, setBoundsVersion] = useState(0);
 
@@ -420,25 +418,9 @@ export const TabViewport: React.FC<TabViewportProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [latestTransportRef, boundsVersion]);
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    if (e.currentTarget === e.target) {
-      setIsDragging(false);
-    }
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      onFileDrop(file);
-    }
-  };
+  // Note: File drag-and-drop is handled at the window level in App.tsx via Tauri's
+  // native onDragDropEvent (with HTML5 fallback in browser mode).
+  void onFileDrop;
 
   return (
     <div
@@ -446,22 +428,7 @@ export const TabViewport: React.FC<TabViewportProps> = ({
       className={`viewport-container ${sheetTheme === 'paper' ? 'sheet-paper' : 'sheet-dark'} ${
         syncMode !== 'standalone' ? 'daw-cursor-active' : ''
       }`}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
     >
-      {isDragging && (
-        <div className="drop-overlay">
-          <Upload size={40} />
-          <div style={{ fontSize: 16, fontWeight: 700 }}>
-            TABファイルをドロップして読み込む
-          </div>
-          <div style={{ fontSize: 12, color: '#9aa5b8' }}>
-            対応形式: Guitar Pro (.gp / .gp3 / .gp4 / .gp5 / .gpx) ・ TuxGuitar (.tg) ・ MusicXML (.xml / .mxl) ・ alphaTex
-          </div>
-        </div>
-      )}
-
       <div className="sheet-stage">
         <div className="alphatab-host">
           <div ref={alphaTabElRef} />
