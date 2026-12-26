@@ -8,6 +8,7 @@ import {
   Radio,
   RotateCcw,
 } from 'lucide-react';
+import { EditableNumericValue } from './EditableNumericValue';
 import type {
   LoadedScoreInfo,
   SyncSettings,
@@ -110,6 +111,14 @@ export const InspectorSidebar: React.FC<InspectorSidebarProps> = ({
                       style={{ width: 68 }}
                       value={portInput}
                       onChange={(e) => setPortInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          const parsed = Number(portInput);
+                          if (Number.isInteger(parsed) && parsed >= 1024 && parsed <= 65535) {
+                            onApplyUdpPort(parsed);
+                          }
+                        }
+                      }}
                     />
                     <button
                       className="studio-btn"
@@ -152,7 +161,16 @@ export const InspectorSidebar: React.FC<InspectorSidebarProps> = ({
                 >
                   -
                 </button>
-                <span className="stepper-val">Bar {syncSettings.tabStartDawBar}</span>
+                <EditableNumericValue
+                  className="stepper-val"
+                  value={syncSettings.tabStartDawBar}
+                  min={1}
+                  max={9999}
+                  integer
+                  formatDisplay={(v) => `Bar ${v}`}
+                  formatEdit={(v) => String(v)}
+                  onCommit={(v) => onUpdateSyncSettings({ tabStartDawBar: v })}
+                />
                 <button
                   onClick={() =>
                     onUpdateSyncSettings({
@@ -178,9 +196,15 @@ export const InspectorSidebar: React.FC<InspectorSidebarProps> = ({
                 >
                   -
                 </button>
-                <span className="stepper-val">
-                  {syncSettings.offsetBeats >= 0 ? `+${syncSettings.offsetBeats}` : syncSettings.offsetBeats}
-                </span>
+                <EditableNumericValue
+                  className="stepper-val"
+                  value={syncSettings.offsetBeats}
+                  min={-1024}
+                  max={1024}
+                  formatDisplay={(v) => (v >= 0 ? `+${v}` : String(v))}
+                  formatEdit={(v) => String(v)}
+                  onCommit={(v) => onUpdateSyncSettings({ offsetBeats: v })}
+                />
                 <button
                   onClick={() =>
                     onUpdateSyncSettings({
@@ -197,9 +221,36 @@ export const InspectorSidebar: React.FC<InspectorSidebarProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div className="ctrl-row">
                 <span className="ctrl-label">遅延補正 (Latency)</span>
-                <span className="mono-label" style={{ color: '#38bdf8' }}>
-                  {syncSettings.offsetMs >= 0 ? `+${syncSettings.offsetMs}` : syncSettings.offsetMs} ms
-                </span>
+                <div className="stepper">
+                  <button
+                    onClick={() =>
+                      onUpdateSyncSettings({
+                        offsetMs: Math.max(-500, syncSettings.offsetMs - 5),
+                      })
+                    }
+                  >
+                    -
+                  </button>
+                  <EditableNumericValue
+                    className="stepper-val"
+                    value={syncSettings.offsetMs}
+                    min={-500}
+                    max={500}
+                    integer
+                    formatDisplay={(v) => `${v >= 0 ? '+' : ''}${v} ms`}
+                    formatEdit={(v) => String(v)}
+                    onCommit={(v) => onUpdateSyncSettings({ offsetMs: v })}
+                  />
+                  <button
+                    onClick={() =>
+                      onUpdateSyncSettings({
+                        offsetMs: Math.min(500, syncSettings.offsetMs + 5),
+                      })
+                    }
+                  >
+                    +
+                  </button>
+                </div>
               </div>
               <input
                 type="range"
@@ -207,7 +258,7 @@ export const InspectorSidebar: React.FC<InspectorSidebarProps> = ({
                 min={-250}
                 max={250}
                 step={5}
-                value={syncSettings.offsetMs}
+                value={Math.max(-250, Math.min(250, syncSettings.offsetMs))}
                 onChange={(e) => onUpdateSyncSettings({ offsetMs: Number(e.target.value) })}
               />
             </div>

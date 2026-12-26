@@ -433,7 +433,7 @@ select {
 
 .stepper input,
 .stepper .stepper-val {
-  width: 56px;
+  width: 62px;
   height: 24px;
   line-height: 24px;
   text-align: center;
@@ -444,6 +444,41 @@ select {
   font-size: 11.5px;
   color: var(--accent-cyan);
   outline: none;
+  display: inline-block;
+}
+
+.editable-num-display {
+  cursor: text;
+  transition: background 0.12s, color 0.12s;
+}
+
+.editable-num-display:hover {
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f4ff;
+}
+
+.editable-num-input {
+  background: #0a1420 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px var(--accent-cyan);
+  user-select: text;
+}
+
+.zoom-readout {
+  min-width: 44px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: #9aa5b8;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: var(--bg-lcd);
+  padding: 0 4px;
+}
+
+.zoom-readout.editable-num-input {
+  width: 44px;
+  border: none;
 }
 
 .studio-input {

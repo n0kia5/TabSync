@@ -42,6 +42,7 @@ import {
   type UdpStatus,
 } from './core/types';
 import { CubaseGuideModal } from './components/CubaseGuideModal';
+import { EditableNumericValue } from './components/EditableNumericValue';
 import { InspectorSidebar } from './components/InspectorSidebar';
 import { TabViewport, type ScoreLoadRequest } from './components/TabViewport';
 import { TransportBar } from './components/TransportBar';
@@ -500,17 +501,24 @@ export const App: React.FC = () => {
           <button
             className="studio-btn icon-only"
             title="縮小"
-            onClick={() => setZoom((z) => Math.max(0.6, Math.round((z - 0.1) * 10) / 10))}
+            onClick={() => setZoom((z) => Math.max(0.5, Math.round((z - 0.1) * 10) / 10))}
           >
             <ZoomOut size={14} />
           </button>
-          <span className="mono-label" style={{ minWidth: 38, textAlign: 'center', color: '#9aa5b8' }}>
-            {Math.round(zoom * 100)}%
-          </span>
+          <EditableNumericValue
+            className="mono-label zoom-readout"
+            value={Math.round(zoom * 100)}
+            min={50}
+            max={200}
+            integer
+            formatDisplay={(v) => `${v}%`}
+            formatEdit={(v) => String(v)}
+            onCommit={(pct) => setZoom(Math.round((pct / 100) * 100) / 100)}
+          />
           <button
             className="studio-btn icon-only"
             title="拡大"
-            onClick={() => setZoom((z) => Math.min(1.8, Math.round((z + 0.1) * 10) / 10))}
+            onClick={() => setZoom((z) => Math.min(2.0, Math.round((z + 0.1) * 10) / 10))}
           >
             <ZoomIn size={14} />
           </button>
