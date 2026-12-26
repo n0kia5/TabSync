@@ -1,0 +1,15 @@
+[package]
+name = "tabsync-vst3"
+version = "0.1.0"
+edition = "2021"
+authors = ["TabSync Contributors"]
+license = "GPL-3.0-or-later"
+description = "Lightweight zero-latency VST3 transport bridge for TabSync (Cubase / DAW sync)"
+
+[lib]
+name = "tabsync_vst3"
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+tabsync-protocol = { path = "../tabsync-protocol" }

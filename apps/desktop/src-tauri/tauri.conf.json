@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TabSync",
+  "version": "0.1.0",
+  "identifier": "dev.tabsync.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TabSync — DAW Synchronized TAB Studio",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 960,
+        "minHeight": 600,
+        "resizable": true,
+        "backgroundColor": "#181a1f"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/icon.ico"]
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "tabsync-protocol"
+version = "0.1.0"
+edition = "2021"
+description = "Shared lock-free UDP transport protocol between TabSync VST3 bridge and desktop app"
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }

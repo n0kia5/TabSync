@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tabsync-protocol",
+    "crates/tabsync-vst3",
+    "xtask",
+]
+exclude = [
+    "apps/desktop/src-tauri",
+]
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

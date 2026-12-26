@@ -1,0 +1,937 @@
+:root {
+  --bg-void: #121418;
+  --bg-base: #191c22;
+  --bg-panel: #21252d;
+  --bg-elevated: #2a2f3a;
+  --bg-hover: #333a47;
+  --bg-lcd: #0e1014;
+
+  --border-hairline: #2c323e;
+  --border-subtle: #363d4c;
+  --border-strong: #4a5366;
+
+  --text-primary: #e7edf7;
+  --text-secondary: #9aa5b8;
+  --text-muted: #687387;
+
+  --accent-cyan: #38bdf8;
+  --accent-cyan-dim: rgba(56, 189, 248, 0.16);
+  --accent-amber: #f59e0b;
+  --accent-amber-dim: rgba(245, 158, 11, 0.18);
+  --accent-emerald: #22c55e;
+  --accent-emerald-dim: rgba(34, 197, 94, 0.18);
+  --accent-red: #ef4444;
+
+  --font-sans: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Custom studio scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #343b49;
+  border: 2px solid var(--bg-void);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #485266;
+}
+
+/* Shell Layout */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-base);
+}
+
+/* Top Studio Header Bar */
+.top-toolbar {
+  height: 46px;
+  min-height: 46px;
+  background: linear-gradient(180deg, #272c36 0%, #1e222a 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 10px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.brand-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #1b2230 0%, #11151d 100%);
+  border: 1px solid var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.brand-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+}
+
+/* Studio Buttons */
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #2e3440 0%, #242933 100%);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.studio-btn:hover {
+  background: linear-gradient(180deg, #373f4e 0%, #2c323f 100%);
+  border-color: var(--border-strong);
+}
+
+.studio-btn:active {
+  background: #1f242d;
+}
+
+.studio-btn.icon-only {
+  width: 28px;
+  padding: 0;
+}
+
+.studio-btn.primary {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(180deg, #1d4e6b 0%, #163b52 100%);
+  color: #e0f4ff;
+}
+
+.studio-btn.primary:hover {
+  background: linear-gradient(180deg, #225e80 0%, #1a4864 100%);
+  border-color: var(--accent-cyan);
+}
+
+.studio-btn.active {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+}
+
+.studio-btn.amber-active {
+  border-color: var(--accent-amber);
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+}
+
+/* Segmented Mode Switcher */
+.segmented {
+  display: inline-flex;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.segmented button {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.12s;
+}
+
+.segmented button:hover {
+  color: var(--text-primary);
+}
+
+.segmented button.active {
+  background: #2b3240;
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.segmented button.active-amber {
+  background: #332714;
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* Song Title Banner in Toolbar */
+.song-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-hairline);
+  min-width: 220px;
+  max-width: 440px;
+  overflow: hidden;
+}
+
+.song-banner-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-banner-artist {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+
+.format-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Workspace Body (Inspector + Viewport) */
+.workspace-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Left Cubase Inspector Sidebar */
+.inspector {
+  width: 284px;
+  min-width: 284px;
+  background: var(--bg-base);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.inspector-section {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inspector-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #252932 0%, #1f232b 100%);
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.inspector-header:hover {
+  color: var(--text-primary);
+}
+
+.inspector-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inspector-content {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Sync Status Card */
+.sync-card {
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sync-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.led-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4b5563;
+  flex-shrink: 0;
+}
+
+.led-dot.connected {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+.led-dot.sim {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px var(--accent-amber);
+}
+
+.led-dot.waiting {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
+  animation: pulse-led 1.8s infinite ease-in-out;
+}
+
+.led-dot.error {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+}
+
+@keyframes pulse-led {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+
+/* Control Rows */
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ctrl-label {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stepper button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.stepper button:hover {
+  background: var(--bg-hover);
+}
+
+.stepper input,
+.stepper .stepper-val {
+  width: 56px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--accent-cyan);
+  outline: none;
+}
+
+.studio-input {
+  height: 24px;
+  padding: 0 7px;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.studio-input:focus {
+  border-color: var(--accent-cyan);
+}
+
+.studio-slider {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.toggle-row input[type='checkbox'] {
+  accent-color: var(--accent-cyan);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* Track List (Cubase Track Inspector Style) */
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-item {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.track-item:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+.track-item.selected {
+  background: #232d3b;
+  border-color: var(--accent-cyan);
+}
+
+.track-color-strip {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.track-item-body {
+  padding: 6px 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.track-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.track-item-name {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-item-meta {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Section Marker Pills */
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.section-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.section-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+.section-bar-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-amber);
+}
+
+/* Main TAB Viewport */
+.viewport-container {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: auto;
+  background: #14171d;
+}
+
+.viewport-container.sheet-paper {
+  background: #e6e9ef;
+}
+
+.sheet-stage {
+  position: relative;
+  min-height: 100%;
+  padding: 20px 28px 80px;
+}
+
+.sheet-paper .sheet-stage {
+  background: #ffffff;
+  max-width: 1280px;
+  margin: 16px auto 64px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+.alphatab-host {
+  position: relative;
+  width: 100%;
+}
+
+/* Hide alphaTab's built-in cursor when DAW/Simulator sync drives our 60fps overlay */
+.daw-cursor-active .at-cursor-bar,
+.daw-cursor-active .at-cursor-beat {
+  display: none !important;
+}
+
+.at-cursor-bar {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.at-cursor-beat {
+  background: var(--accent-cyan);
+  width: 3px !important;
+}
+
+.at-highlight * {
+  fill: var(--accent-cyan);
+  stroke: var(--accent-cyan);
+}
+
+/* Custom GPU-Accelerated DAW Sync Overlay Layer */
+.sync-overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.daw-bar-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(56, 189, 248, 0.1);
+  border-top: 2px solid rgba(56, 189, 248, 0.55);
+  border-radius: 2px;
+  will-change: transform, width, height;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.daw-bar-highlight.visible {
+  opacity: 1;
+}
+
+.sheet-paper .daw-bar-highlight {
+  background: rgba(14, 165, 233, 0.14);
+  border-top-color: #0284c7;
+}
+
+.daw-playhead-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 2px #ffffff;
+  border-radius: 1px;
+  will-change: transform, height;
+  opacity: 0;
+}
+
+.daw-playhead-cursor.visible {
+  opacity: 1;
+}
+
+.daw-playhead-cursor.recording {
+  background: var(--accent-red);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+}
+
+.daw-playhead-cursor.pre-roll {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+}
+
+.daw-playhead-head {
+  position: absolute;
+  top: -6px;
+  left: -4.5px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #38bdf8;
+}
+
+.daw-playhead-cursor.recording .daw-playhead-head {
+  border-top-color: var(--accent-red);
+}
+
+/* Cubase Cycle / Loop Bar Overlay */
+.daw-loop-rect {
+  position: absolute;
+  background: rgba(245, 158, 11, 0.1);
+  border-top: 3px solid var(--accent-amber);
+  border-bottom: 1px dashed rgba(245, 158, 11, 0.45);
+  pointer-events: none;
+}
+
+.sheet-paper .daw-loop-rect {
+  background: rgba(245, 158, 11, 0.14);
+}
+
+/* Drag & Drop Overlay */
+.drop-overlay {
+  position: absolute;
+  inset: 12px;
+  z-index: 40;
+  border: 2px dashed var(--accent-cyan);
+  border-radius: 8px;
+  background: rgba(14, 18, 25, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--accent-cyan);
+  pointer-events: none;
+}
+
+.error-banner {
+  margin: 12px 24px 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Bottom Cubase Pro Transport Bar */
+.transport-bar {
+  height: 62px;
+  min-height: 62px;
+  background: linear-gradient(180deg, #252a34 0%, #1a1d24 100%);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 14px;
+}
+
+.transport-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tr-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #323845 0%, #242933 100%);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.tr-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.tr-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tr-btn.playing {
+  background: linear-gradient(180deg, #1b4d31 0%, #133824 100%);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+}
+
+.tr-btn.cycle-on {
+  background: linear-gradient(180deg, #4b3514 0%, #36250e 100%);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* Recessed Cubase LCD Display */
+.lcd-rack {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-lcd);
+  border: 1px solid #303746;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.lcd-cell {
+  padding: 5px 12px;
+  border-right: 1px solid #222731;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 96px;
+}
+
+.lcd-cell:last-child {
+  border-right: none;
+}
+
+.lcd-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lcd-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  line-height: 1.25;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lcd-value.amber {
+  color: var(--accent-amber);
+}
+
+.lcd-value.emerald {
+  color: var(--accent-emerald);
+}
+
+.lcd-sub-pill {
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-amber);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(8, 10, 14, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #272c36;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.modal-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--accent-cyan);
+  user-select: text;
+  overflow-x: auto;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-cyan-dim);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+}
